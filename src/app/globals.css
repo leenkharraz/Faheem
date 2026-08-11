@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* brand */
+  --brand-navy-950: #10143a;
+  --brand-navy-900: #161b4d;
+  --brand-navy-800: #1f2563;
+  --brand-indigo-600: #4f46e5;
+  --brand-indigo-500: #6366f1;
+  --brand-violet-500: #7c6cf0;
+
+  /* surfaces */
+  --surface-page: #f6f7fb;
+  --surface-card: #ffffff;
+  --surface-muted: #eef0f8;
+  --surface-navy: var(--brand-navy-900);
+
+  /* ink */
+  --ink-primary: #12142b;
+  --ink-secondary: #52546b;
+  --ink-muted: #8688a0;
+  --ink-inverse: #ffffff;
+
+  /* borders */
+  --border-hairline: #e3e4ef;
+  --border-strong: #cdcfe3;
+
+  /* status (validated palette — chart fills & badges) */
+  --status-good: #0ca30c;
+  --status-good-bg: #eafaea;
+  --status-good-text: #086b08;
+
+  --status-warning: #fab219;
+  --status-warning-bg: #fef3d9;
+  --status-warning-text: #925c07;
+
+  --status-serious: #ec835a;
+  --status-serious-bg: #fce6db;
+  --status-serious-text: #9a3f1c;
+
+  --status-critical: #d03b3b;
+  --status-critical-bg: #fbe4e4;
+  --status-critical-text: #a11f1f;
+
+  --chart-sequential: #4f46e5;
+}
+
+@theme inline {
+  --color-page: var(--surface-page);
+  --color-card: var(--surface-card);
+  --color-muted: var(--surface-muted);
+  --color-navy: var(--brand-navy-900);
+  --color-navy-950: var(--brand-navy-950);
+  --color-navy-800: var(--brand-navy-800);
+  --color-indigo-600: var(--brand-indigo-600);
+  --color-indigo-500: var(--brand-indigo-500);
+  --color-violet-500: var(--brand-violet-500);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+
+  --color-good: var(--status-good);
+  --color-good-bg: var(--status-good-bg);
+  --color-good-text: var(--status-good-text);
+  --color-warning: var(--status-warning);
+  --color-warning-bg: var(--status-warning-bg);
+  --color-warning-text: var(--status-warning-text);
+  --color-serious: var(--status-serious);
+  --color-serious-bg: var(--status-serious-bg);
+  --color-serious-text: var(--status-serious-text);
+  --color-critical: var(--status-critical);
+  --color-critical-bg: var(--status-critical-bg);
+  --color-critical-text: var(--status-critical-text);
+
+  --font-sans: var(--font-tajawal);
+}
+
+body {
+  background: var(--surface-page);
+  color: var(--ink-primary);
+}
+
+* {
+  border-color: var(--border-hairline);
+}
+
+::selection {
+  background: var(--brand-indigo-500);
+  color: white;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
