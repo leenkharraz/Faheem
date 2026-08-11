@@ -3,7 +3,7 @@ import { DatasetSummary, Student } from "./types";
 import { analysisResultSchema } from "./validation";
 import type { AnalysisResult } from "./types";
 
-export const GEMINI_MODEL = "gemini-2.5-flash";
+export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 const severitySchema = { type: Type.STRING, enum: ["high", "medium", "low"] };
 
@@ -165,7 +165,8 @@ export async function analyzeClassPerformance(
         temperature: 0.4,
       },
     });
-  } catch {
+  } catch (err) {
+    console.error("[gemini] generateContent failed:", err instanceof Error ? err.message : err);
     throw new GeminiAnalysisError("تعذر الاتصال بخدمة Gemini.");
   }
 
@@ -183,6 +184,7 @@ export async function analyzeClassPerformance(
 
   const result = analysisResultSchema.safeParse(parsed);
   if (!result.success) {
+    console.error("[gemini] response failed schema validation:", result.error.message);
     throw new GeminiAnalysisError("استجابة Gemini لا تطابق البنية المتوقعة للتحليل.");
   }
 
